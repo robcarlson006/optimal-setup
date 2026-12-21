@@ -11,7 +11,7 @@
 - **Verify (definition of done):** `<cmd>`. Run it and show the output before saying a task is done.
 
 ## Conventions
-<!-- Only things an agent would get wrong without being told. Delete this section if there are none. -->
+<!-- Only things an agent would get wrong; state *why*. Skip "double-check/be thorough" prose (5.6 self-checks). -->
 - 
 
 ## Traps

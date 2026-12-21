@@ -11,6 +11,7 @@ Use only when the work truly splits into independent lanes, or runs unattended f
 - **Guard hooks:** lock eval/test files, block test skips and pushes (franchise-forge `guard.py`); block the orchestrator from editing source.
 - **Lessons loop:** a short `LESSONS.md` auto-loaded; harness changes proposed to `PROPOSED_HARNESS_CHANGES.md` for Rob to review.
 - **An independent judge/reviewer** on the final commit before merge.
+- **5.6 model routing:** Opus 5.6 (`high`/`xhigh`) for lead/architect or long-horizon lanes; Sonnet 5.6 (`medium`) for scoped implementation/review lanes. Keep explicit subagent and turn caps (5.6 spawns more eagerly than 5.5).
 
 **Skip**
 - More than 4 parallel agents.

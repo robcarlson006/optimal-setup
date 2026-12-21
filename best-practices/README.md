@@ -1,6 +1,6 @@
 # Best practices: the rules for every project
 
-Last reviewed 2026-12-15. Each rule links to the evidence behind it. If evidence changes, update the rule and log it in `history/timeline.md`.
+Last reviewed 2026-12-21. Each rule links to the evidence behind it. If evidence changes, update the rule and log it in `history/timeline.md`.
 
 ## 1. One rules file: `AGENTS.md`
 - Every repo has **one** `AGENTS.md` at the root. Claude Code (2.1.277+), Codex, Devin, Antigravity and Hermes all read it. → [research/cross-tool-sync.md](../research/cross-tool-sync.md)
@@ -11,8 +11,9 @@ Last reviewed 2026-12-15. Each rule links to the evidence behind it. If evidence
 ## 2. Short, traps not maps
 - 20–80 lines and under 14 KB. Devin only auto-loads the first ~16 KB, and the studies found long files *raise cost 20%+* with little gain. → [research/rules-files.md](../research/rules-files.md)
 - Include: exact commands (install, dev, test, **one single test**, lint), what "done" means, non-obvious conventions, and traps.
-- Leave out: architecture tours, file trees, style rules a formatter enforces, CAPS/"IMPORTANT", "think hard".
-- Add a rule only after the agent makes the same mistake **twice**. Prune after model upgrades.
+- Leave out: architecture tours, file trees, style rules a formatter enforces, CAPS/"IMPORTANT", "think hard", and "double-check your work" / "be thorough" prose (5.6 self-checks natively).
+- State *why* a rule exists rather than rigid step-by-step instructions (5.6 generalizes rationale to edge cases).
+- Add a rule only after the agent makes the same mistake **twice**. Prune after model upgrades (run `/doctor prompt-audit`).
 - Mixed repos (iOS + backend) get small nested `AGENTS.md` files per toolchain.
 
 ## 3. Enforce with config, not prose
@@ -38,10 +39,12 @@ Last reviewed 2026-12-15. Each rule links to the evidence behind it. If evidence
 
 Don't add a second memory store (mempalace and similar). Don't sync rules into Hermes memory. → [research/memory-and-mcp.md](../research/memory-and-mcp.md)
 
-## 6. Working habits (quota-aware, Pro plan)
+## 6. Working habits (quota-aware, Pro plan, Opus/Sonnet 5.6)
 - One chat per task; `/clear` between unrelated tasks. After two failed corrections, restart with a better prompt.
-- Plan mode for multi-file or unclear work; lower effort for routine work.
-- Subagents/parallel worktrees only for truly independent work, a fresh reviewer, or noisy searches. Max 2–4 at a time.
+- Model split: **Sonnet 5.6** for everyday scoped work, **Opus 5.6** for 30m+ autonomous runs/large refactors/vision-spatial UI, or `opusplan` (Opus 5.6 plan + Sonnet 5.6 execute).
+- Effort ladder: keep default `medium` (or `low`) for routine tasks; `high` for complex bugs/architecture; `xhigh` only for long-horizon runs. Avoid `max` on routine work. Prompt explicitly for brevity when wanted.
+- Bound scope on narrow tasks (5.6 scans broadly and can over-expand small asks).
+- Cap subagents explicitly — 5.6 spawns more eagerly than 5.5, and Sonnet 5.6 spends slightly more self-checking tool tokens. Max 2–4 parallel, only for independent work, a fresh reviewer, or noisy searches.
 - A **separate sceptical reviewer** (a subagent or Codex review on the final commit) catches real bugs, so use it before merging anything big. → [history/what-worked.md](../history/what-worked.md)
 - Parallel agents never share state: separate worktrees, separate build dirs (`CARGO_TARGET_DIR`), test runners excluding `.claude/worktrees/`, and a fresh branch from a committed base.
 

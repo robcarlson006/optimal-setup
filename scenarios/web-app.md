@@ -6,6 +6,7 @@
 - `.claude/settings.json` from the template: deny `.env*`, Stop hook running `verify` for unattended work.
 - Optional: one prettier/eslint `--fix` hook on edited files.
 - If it uses a DB/auth service, note the local-dev and migration commands, and the trap "never run migrations against prod".
+- **5.6 model split:** Opus 5.6 for visual/spatial UI, layout, canvas/3D work; Sonnet 5.6 (pointed at existing components first) for routine component/API edits.
 
 **Skip**
 - Global UI/design skills. Point to a design reference file in the repo if design matters.

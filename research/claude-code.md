@@ -1,7 +1,22 @@
 # Claude Code: what helps and what doesn't (as of December 2026)
 
-Research date: 2026-12-15. Official docs are at code.claude.com/docs. Version-specific behavior comes from the docs as of this date (Claude Code v2.1.28x–2.1.31x, Opus 5.5 default).
+Research date: 2026-12-21 (updated for Claude Opus 5.6 / Sonnet 5.6 release; original sweep 2026-12-15). Official docs are at code.claude.com/docs. Version-specific behavior comes from the docs as of this date (Claude Code v2.1.28x–2.1.31x, Opus 5.6 / Sonnet 5.6).
 Legend: **[official]** = Anthropic docs/blog; **[community]** = practitioner writeup; **[repo]** = observed in a public repo; **(unverified)** = only secondhand or snippet-level evidence.
+
+---
+
+## Claude Opus 5.6 & Sonnet 5.6 (released 2026-12-21)
+- **Models, pricing, windows:** `claude-opus-5-6` ($4/$20 per MTok) and `claude-sonnet-5-6` ($2/$10 per MTok); both 1M context / 128K max output (pricing flat vs 5.5).
+- **Model split:**
+  - **Opus 5.6:** long-running autonomous coding (30m+/multi-hour), large refactors, complex systems engineering, root-cause audits, and vision/spatial work (UI layout, dynamic simulations, 3D/CAD, dense charts). Ground with a reference system or test baseline to prevent drift on long runs.
+  - **Sonnet 5.6:** everyday workhorse for well-scoped coding, bug fixes, targeted generation, reviews, and high-volume tasks. Point at existing components/files first. In Claude Code, Sonnet 5.6 can spend slightly more tokens than 5.5 on tool-heavy runs due to tighter background self-checking.
+- **Adaptive thinking & effort ladder:** Adaptive thinking is always on; legacy API `thinking.budget_tokens` throws a `400` error on 5.6 — use `effort` instead. Default effort on both models is `medium` (shift from 5.5). Ladder: `low`/`medium` (everyday/well-scoped), `high` (complex bugs/architecture), `xhigh` (30m+ long-horizon agentic runs), `max` (ultra-hard single problems only; overthinks on routine tasks). Lowering effort does **not** cleanly shorten visible prose — prompt explicitly for concision when brevity is wanted.
+- **Prompting & setup shifts:**
+  - Drop over-verification prose ("double-check your work", "verify twice", "be thorough"): 5.6 self-checks natively, so redundant audit prompts trigger extra loops and burn tokens without raising accuracy. Keep concrete pass/fail verify *commands* and evidence requirements.
+  - Explain *why*, not step-by-step handcuffs: 5.6 reads prompts literally and generalizes rationale to edge cases.
+  - Bound scope on narrow tasks: 5.6 scans broadly and can over-expand small asks with unrequested changes; state explicit boundaries for tight diffs.
+  - Cap subagent spawning: 5.6 reaches for subagents/tools more eagerly than 5.5 — keep subagent use explicit and bounded on limited plans.
+- **Stricter safeguards:** Tighter classifiers on biology, cybersecurity, cryptography (incl. number theory/algebraic geometry), and (on Opus 5.6) narrow AI pretraining research; prompts hitting them may redirect to an earlier model or return `stop_reason: "refusal"` in API wrappers.
 
 ---
 
@@ -55,7 +70,7 @@ Legend: **[official]** = Anthropic docs/blog; **[community]** = practitioner wri
 - Cherny reportedly starts most PR-sized work in plan mode, then switches to auto-accept. [community, secondhand] ([InfoQ](https://www.infoq.com/news/2026/01/claude-code-creator-workflow))
 
 ### 8. Use effort, not prompt incantations
-- "think hard", "be thorough" and "loop until done" are obsolete; effort level is the control. Default is `medium`. Use `/effort low` for quick back-and-forth and `high`/`xhigh` for subtle bugs. Avoid `max` on ordinary tasks, where it "tends to overthink". `ultrathink` still works for a single turn. [official] ([best practices](https://code.claude.com/docs/en/best-practices#change-the-model-and-effort))
+- "think hard", "be thorough", "double-check your work" and "loop until done" are obsolete on 5.6; effort level is the control (and legacy API `thinking.budget_tokens` throws a `400` error). Default is `medium` on both Opus 5.6 and Sonnet 5.6. Ladder: `low`/`medium` for everyday work, `high` for complex bugs/architecture, `xhigh` for 30m+ agentic runs. Avoid `max` on ordinary tasks, where it "tends to overthink". Lowering effort doesn't shorten prose — ask for concision directly. [official] ([best practices](https://code.claude.com/docs/en/best-practices#change-the-model-and-effort))
 - "be ambitious" still helps, because it tells Claude about scope, not effort. [official] (same page)
 
 ---
@@ -77,7 +92,7 @@ Legend: **[official]** = Anthropic docs/blog; **[community]** = practitioner wri
 | **2–4 agents per parallel wave, no repo-wide git ops in concurrent agents** | Multi-agent fan-out. Rahul Garg found the main cost was orchestrator context pollution from status checks, plus a `git stash` collision. | [martinfowler.com "Orchestrator's Tax"](https://martinfowler.com/articles/orchestrator-tax.html) |
 | **Code-intelligence (LSP) plugin** | Typed languages (TS, Swift, Rust). Symbol lookups replace broad file reads. Note PostHog explicitly *disables* `typescript-lsp`. | [official](https://code.claude.com/docs/en/features-overview#understand-how-features-load), [PostHog settings](https://github.com/PostHog/posthog/blob/HEAD/.claude/settings.json) |
 | **`SessionStart` hook for environment setup** | Cloud/web sessions, or tool installs. Ruff and PostHog use it to install tool versions. | [ruff](https://github.com/astral-sh/ruff/blob/HEAD/.claude/settings.json), [PostHog](https://github.com/PostHog/posthog/blob/HEAD/.claude/settings.json) |
-| **`opusplan` model** | Plan on Opus, execute on Sonnet, to save quota on long implementation phases. | [official](https://code.claude.com/docs/en/model-config#opusplan-model-setting) |
+| **`opusplan` model** | Plan on Opus 5.6, execute on Sonnet 5.6, to save quota on long implementation phases. | [official](https://code.claude.com/docs/en/model-config#opusplan-model-setting) |
 | **Headless `claude -p`** | Scripted batch migrations and CI. Add `--max-turns`, `--allowedTools`, `--permission-mode dontAsk`, `--output-format json`. `--bare` skips CLAUDE.md, hooks and MCP but needs an API key. Try 3 files first. | [official](https://code.claude.com/docs/en/best-practices#run-claude-from-a-script) |
 | **Auto memory** | Personal learnings per repo. Only the first 200 lines or 25KB of `MEMORY.md` load. Must-follow rules still go in CLAUDE.md. | [official](https://code.claude.com/docs/en/memory#auto-memory) |
 
@@ -91,6 +106,8 @@ Legend: **[official]** = Anthropic docs/blog; **[community]** = practitioner wri
 | **Architecture and file-tree descriptions** | Claude reads the repo itself, and these go stale. | [official](https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing), [zed](https://github.com/zed-industries/zed/blob/HEAD/AGENTS.md) |
 | **`@`-importing big docs into CLAUDE.md** | Loads the whole file every session. Say *when* to read a doc instead. | [official](https://code.claude.com/docs/en/memory#write-effective-instructions), [sshh.io](https://blog.sshh.io/p/how-i-use-every-claude-code-feature) |
 | **IMPORTANT / MUST / ALL CAPS escalation** | Over-application. Use a hook or deny rule instead. | [official](https://code.claude.com/docs/en/best-practices#what-you-can-stop-doing) |
+| **"Double-check your work" / "be thorough" prose** | 5.6 self-checks natively; redundant audit prompts trigger extra loops and burn tokens without raising accuracy. Keep concrete pass/fail verify *commands* instead. | 5.6 release notes (2026-12-21) |
+| **Legacy API `thinking.budget_tokens`** | Adaptive thinking is always on in 5.6; `budget_tokens` throws a `400` error. Use `effort` instead. | 5.6 release notes (2026-12-21) |
 | **Reordering a rules file to make a rule "more prominent"** | PostHog notes "instruction position has no measured effect on whether an agent follows it". This is their own claim; no study is cited. | [PostHog rule](https://github.com/PostHog/posthog/blob/HEAD/.claude/rules/agents-md.md) |
 | **Large libraries of custom slash commands or subagents** | Ronacher: most custom commands went unused. Shankar calls a long command list "an anti-pattern" and custom subagents "brittle"; he lets the main agent spawn clones of itself. HN 2026: "Don't make skills for every little thing." | [Ronacher](https://lucumr.pocoo.org/2025/7/30/things-that-didnt-work/), [sshh.io](https://blog.sshh.io/p/how-i-use-every-claude-code-feature), [HN](https://news.ycombinator.com/item?id=49959080) |
 | **Subagents "to protect the context window" or "for a better answer"** | Context is 1M tokens with auto-compaction, and every subagent costs tokens against the same quota. A fresh subagent also has to rebuild context. One user's 722 logs showed a reviewer starting at a median of about 80k tokens (unverified single-user data). | [official](https://code.claude.com/docs/en/best-practices#know-what-subagents-cost), [dev.to](https://dev.to/jgravelle/your-claude-code-subagents-pay-for-n98) |
@@ -106,8 +123,8 @@ Legend: **[official]** = Anthropic docs/blog; **[community]** = practitioner wri
 ## Limited-plan (Pro) cost levers, ranked by observed impact
 1. Run `/usage`. On Pro it breaks usage down by skill, subagent, plugin and MCP server, and flags long-context or cache-miss patterns. [official](https://code.claude.com/docs/en/best-practices#keep-cost-and-context-down)
 2. `/clear` between tasks. One session per task. [official](https://code.claude.com/docs/en/best-practices#keep-cost-and-context-down)
-3. Lower effort for routine work. Use Sonnet, or `opusplan`, for routine execution. [official](https://code.claude.com/docs/en/best-practices#change-the-model-and-effort), [opusplan](https://code.claude.com/docs/en/model-config#opusplan-model-setting)
-4. Use few subagents, Haiku for simple ones, and ask for short summaries. Watch background `/loop`s and `/goal` checks, which keep spending while you aren't typing. [official](https://code.claude.com/docs/en/best-practices#know-what-subagents-cost)
+3. Keep effort at `medium` (the 5.6 default) or `low` for routine work; use Sonnet 5.6 or `opusplan` (Opus 5.6 plan + Sonnet 5.6 execute) for everyday implementation. Note Sonnet 5.6 can spend slightly more tool-loop tokens than 5.5 from background self-checking. [official](https://code.claude.com/docs/en/best-practices#change-the-model-and-effort), [opusplan](https://code.claude.com/docs/en/model-config#opusplan-model-setting)
+4. Cap subagents explicitly — 5.6 spawns subagents/tools more eagerly than 5.5. Use Haiku for simple read-only ones and ask for short summaries. Watch background `/loop`s and `/goal` checks, which keep spending while you aren't typing. [official](https://code.claude.com/docs/en/best-practices#know-what-subagents-cost)
 5. Disable unused MCP servers in `/mcp`. Prefer CLIs. [official](https://code.claude.com/docs/en/best-practices#connect-the-tools-claude-needs)
 6. Keep CLAUDE.md short. It is resent every request. [official](https://code.claude.com/docs/en/memory#write-effective-instructions)
 7. Avoid idle gaps longer than the cache lifetime (about 1 hour on subscriptions) in long sessions. Expired cache means full-price re-reads. [official](https://code.claude.com/docs/en/best-practices#keep-cost-and-context-down)
