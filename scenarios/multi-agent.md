@@ -13,8 +13,13 @@ Use only when the work truly splits into independent lanes, or runs unattended f
 - **An independent judge/reviewer** on the final commit before merge.
 - **5.6 model routing:** Opus 5.6 (`high`/`xhigh`) for lead/architect or long-horizon lanes; Sonnet 5.6 (`medium`) for scoped implementation/review lanes. Keep explicit subagent and turn caps (5.6 spawns more eagerly than 5.5).
 
+- **Idle costs nothing:** a shell loop waits for work and starts one fresh headless session per item. No "keep checking the board" prompts.
+- **Protect the reviewer:** cap open PRs per builder (2); if the queue still grows, run fewer agents. → [research/unattended-teams.md](../research/unattended-teams.md)
+- **Replacing a setup:** archive the old prompts and fix hooks that point at them in the same change.
+
 **Skip**
-- More than 4 parallel agents.
+- More than 4 parallel builders. Fewer if one reviewer cannot keep up.
+- Instructions on *how* to do a task. Give the goal, the done check and the boundaries.
 - Writes inside `.claude/` during unattended runs (they stall on permission prompts).
 
 **Traps seen before** → [history/what-didnt.md](../history/what-didnt.md): shared target dirs, tests collected from worktrees, wrong base branches, guard regexes that block read-only commands.

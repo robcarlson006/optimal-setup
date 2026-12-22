@@ -16,6 +16,8 @@ Last reviewed 2026-12-21. Each rule links to the evidence behind it. If evidence
 - Add a rule only after the agent makes the same mistake **twice**. Prune after model upgrades (run `/doctor prompt-audit`).
 - Mixed repos (iOS + backend) get small nested `AGENTS.md` files per toolchain.
 
+- Say what result is needed and how it is checked, not how to get there. → [research/unattended-teams.md](../research/unattended-teams.md)
+
 ## 3. Enforce with config, not prose
 - Things that must never happen go in deny rules or hooks: `.env` reads/writes, `rm -rf`, force-push, edits to locked eval files. → [templates/claude-settings.json](../templates/claude-settings.json)
 - Keep hooks few. Every repo gets **one verification check**: a command that passes or fails (typecheck plus tests). For unattended runs, put it in a Stop hook. Agents must show its output before saying "done".

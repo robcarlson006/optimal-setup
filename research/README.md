@@ -7,6 +7,7 @@ Open-source and documentation research behind `best-practices/`. Each file links
 | [claude-code.md](claude-code.md) | Claude Code practices: consensus, situational, overrated |
 | [codex.md](codex.md) | Codex practices |
 | [rules-files.md](rules-files.md) | Writing AGENTS.md / CLAUDE.md, with real-repo examples |
+| [unattended-teams.md](unattended-teams.md) | Over-instruction, idle quota, reviewer bottleneck in agent teams |
 | [devin.md](devin.md) | Devin config and when it's worth paying for |
 | [antigravity-gemini.md](antigravity-gemini.md) | Antigravity / Gemini rules, skills, MCP budget |
 | [cross-tool-sync.md](cross-tool-sync.md) | One source of truth across tools (symlinks vs rulesync/ruler) |
