@@ -8,6 +8,7 @@ Open-source and documentation research behind `best-practices/`. Each file links
 | [codex.md](codex.md) | Codex practices |
 | [rules-files.md](rules-files.md) | Writing AGENTS.md / CLAUDE.md, with real-repo examples |
 | [unattended-teams.md](unattended-teams.md) | Over-instruction, idle quota, reviewer bottleneck in agent teams |
+| [ai-terms.md](ai-terms.md) | Ten AI buzzwords (best-of-N, MCTS, GRPO, ...): what is usable, what only labs do |
 | [devin.md](devin.md) | Devin config and when it's worth paying for |
 | [antigravity-gemini.md](antigravity-gemini.md) | Antigravity / Gemini rules, skills, MCP budget |
 | [cross-tool-sync.md](cross-tool-sync.md) | One source of truth across tools (symlinks vs rulesync/ruler) |

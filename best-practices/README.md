@@ -1,6 +1,6 @@
 # Best practices: the rules for every project
 
-Last reviewed 2026-12-21. Each rule links to the evidence behind it. If evidence changes, update the rule and log it in `history/timeline.md`.
+Last reviewed 2026-12-22. Each rule links to the evidence behind it. If evidence changes, update the rule and log it in `history/timeline.md`.
 
 ## 1. One rules file: `AGENTS.md`
 - Every repo has **one** `AGENTS.md` at the root. Claude Code (2.1.277+), Codex, Devin, Antigravity and Hermes all read it. → [research/cross-tool-sync.md](../research/cross-tool-sync.md)
@@ -48,6 +48,10 @@ Don't add a second memory store (mempalace and similar). Don't sync rules into H
 - Bound scope on narrow tasks (5.6 scans broadly and can over-expand small asks).
 - Cap subagents explicitly — 5.6 spawns more eagerly than 5.5, and Sonnet 5.6 spends slightly more self-checking tool tokens. Max 2–4 parallel, only for independent work, a fresh reviewer, or noisy searches.
 - A **separate sceptical reviewer** (a subagent or Codex review on the final commit) catches real bugs, so use it before merging anything big. → [history/what-worked.md](../history/what-worked.md)
+- **Check from outside, not by looking again.** Tests, a second solver or a real-world number. The builder never edits the checks, and the reviewer runs one the builder has not seen. → [research/ai-terms.md](../research/ai-terms.md)
+- **Show one good example** ("do it like `path/file`") instead of describing the style.
+- **Long work gets an early checkpoint:** the first real number next to the baseline, before the rest is built.
+- **Failed twice? Start a second, independent try** in a fresh session with only the list of what failed. Do this only when a machine can pick the winner.
 - Parallel agents never share state: separate worktrees, separate build dirs (`CARGO_TARGET_DIR`), test runners excluding `.claude/worktrees/`, and a fresh branch from a committed base.
 
 ## 7. Per-tool notes
