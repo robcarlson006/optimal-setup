@@ -26,3 +26,11 @@ What should exist outside any repo. Compare with `history/inventory-YYYY-MM-DD.m
 - Claude auto-memory: preferences and pointers only. Delete entries that describe old paths.
 - Vault `hot.md` ≤ 200 lines; older entries roll into `sessions/hot-archive-YYYY.md`.
 - Vault lives somewhere iCloud won't evict (or "Keep Downloaded"). Dataless files broke reads on six or more dates.
+
+## Running several agents on one project
+- One worktree, owned paths and build folder per agent; one verify script; one merger.
+- Check the build folder from inside a session: a project `env` setting beats what the start script exports.
+- Put each review verdict on the pull request; keep pull requests small (about 400 lines).
+- Screen changes carry before and after screenshots.
+- Testers must be able to fail: plant a fault and watch it get caught before trusting a green run.
+- Waiting for work should be a blocking command, not a model polling.
