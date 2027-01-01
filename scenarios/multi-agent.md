@@ -17,6 +17,8 @@ Use only when the work truly splits into independent lanes, or runs unattended f
 - **Protect the reviewer:** cap open PRs per builder (2); if the queue still grows, run fewer agents. → [research/unattended-teams.md](../research/unattended-teams.md)
 - **Replacing a setup:** archive the old prompts and fix hooks that point at them in the same change.
 
+- **One merger brings every lane home:** commit all outputs, merge to `main`, then check no lane or worktree holds unsaved work before closing it.
+
 **Skip**
 - More than 4 parallel builders. Fewer if one reviewer cannot keep up.
 - Instructions on *how* to do a task. Give the goal, the done check and the boundaries.

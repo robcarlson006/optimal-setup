@@ -8,7 +8,8 @@ You are an AI agent (Claude Code, Codex, Devin, Antigravity or another) and you'
 2. Look at the target project (language, size, what it's for) and pick the matching file(s) in `scenarios/`. Usually one, at most two.
 3. Skim `history/what-didnt.md` so you don't re-introduce something that already failed.
 4. Copy from `templates/` into the project and fill in only what's specific to it. **Pull in only what the scenario says this project needs.** Leaving things out is the default.
-5. Tell the user what you added, what you skipped, and why. Use a short list.
+5. Check that `main` holds all the finished work (`git fetch`, then `git branch -r --no-merged origin/main`). If not, sort that out first: see `best-practices/README.md` §7.
+6. Tell the user what you added, what you skipped, and why. Use a short list.
 
 ## Rules for this repo itself
 

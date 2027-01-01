@@ -42,3 +42,4 @@ Dates come from git commits unless marked *(mtime)*, which means a file's modifi
 | 2026-12-22 | Added `research/ai-terms.md`; four habits in `best-practices/README.md` §6: outside checks, one good example, early checkpoint, second independent try after two failures | Rob sent a reel of AI terms; each was looked up and kept only if usable | this commit |
 
 - 2026-12-23: added multi-agent rules to best-practices, from an outside review of one project and what broke there.
+- 2027-01-01: added "Everything ends on main" to `best-practices/README.md` §7, `templates/AGENTS.md`, `AGENTS.md` and `scenarios/multi-agent.md`. Finished work kept getting stranded on agents' side branches.

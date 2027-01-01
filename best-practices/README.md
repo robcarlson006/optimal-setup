@@ -54,5 +54,14 @@ Don't add a second memory store (mempalace and similar). Don't sync rules into H
 - **Failed twice? Start a second, independent try** in a fresh session with only the list of what failed. Do this only when a machine can pick the winner.
 - Parallel agents never share state: separate worktrees, separate build dirs (`CARGO_TARGET_DIR`), test runners excluding `.claude/worktrees/`, and a fresh branch from a committed base.
 
-## 7. Per-tool notes
+## 7. Everything ends on main
+- `main` is the one true copy. New sessions clone it, so work left on a side branch looks lost.
+- Work on a short-lived branch. Once the verify command passes, merge it into `main` and push **in the same session**. Rob has approved this for finished, checked work. Put the rule in each repo's `AGENTS.md`, since cloud agents otherwise stop at their own branch.
+- **Ask first** when a push to `main` deploys or publishes something, when `main` is protected, or when the repo uses reviewed pull requests.
+- Not finished? Commit and push the branch, and tell Rob its name and what is left.
+- Before ending, check for finished work that sits only on a branch, in a worktree or uncommitted.
+- If `main` looks empty or old at the start, run `git fetch` and check `git branch -r` before building anything.
+- Never force-push `main`. Delete a branch only once `main` contains all of it. → [history/what-didnt.md](../history/what-didnt.md)
+
+## 8. Per-tool notes
 See [tools.md](tools.md).

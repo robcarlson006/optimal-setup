@@ -70,3 +70,8 @@ Each item has evidence. Read this before adding anything to a new project.
     Evidence: `~/Developer/Workout folder/docs/adr/0003-agent-config-sync.md`.
 24. **A declared policy is not an enforced one.** In the head orchestrator, the Devin model allow-list was declared but not enforced by dispatch.
     Evidence: vault `hot.md` 2026-12-09 ("Devin allowed_models not enforced").
+
+## Finished work left off main
+
+25. **Finished work stranded on side branches.** Cloud agents push to their own branch and stop. In one project `main` held a single commit while 220 sat on a side branch, so a new session saw an empty repo. Two studies there lost their code and results because only the plans were committed. Rob reports the same stranding in many projects.
+    Evidence: NBA-Data cleanup, 2027-01-01.
