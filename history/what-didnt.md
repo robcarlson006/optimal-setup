@@ -73,5 +73,5 @@ Each item has evidence. Read this before adding anything to a new project.
 
 ## Finished work left off main
 
-25. **Finished work stranded on side branches.** Cloud agents push to their own branch and stop. In one project `main` held a single commit while 220 sat on a side branch, so a new session saw an empty repo. Two studies there lost their code and results because only the plans were committed. Rob reports the same stranding in many projects.
+25. **Finished work stranded on side branches.** Cloud agents push to their own branch and stop. In one project `main` held a single commit while 220 sat on a side branch, so a new session saw an empty repo. Two studies there were merged before their agents finished, so their results sat only on a temporary cloud machine. Rob reports the same stranding in many projects.
     Evidence: NBA-Data cleanup, 2027-01-01.
