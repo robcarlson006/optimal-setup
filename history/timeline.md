@@ -43,3 +43,4 @@ Dates come from git commits unless marked *(mtime)*, which means a file's modifi
 
 - 2026-12-23: added multi-agent rules to best-practices, from an outside review of one project and what broke there.
 - 2027-01-01: added "Everything ends on main" to `best-practices/README.md` §7, `templates/AGENTS.md`, `AGENTS.md` and `scenarios/multi-agent.md`. Finished work kept getting stranded on agents' side branches.
+- 2027-01-02: cut `best-practices/`, `scenarios/`, `templates/` and `AGENTS.md` back to a minimal default: about 30 lines of rules, one verify command, one deny list. Hooks, skills, team docs and extra rules are now added only after a problem shows up, and "remove one to add one" applies here too. Why: Rob found that too many rules hurt a setup, and a look at six project repos showed how much process had piled up (`what-didnt.md` 26–28).

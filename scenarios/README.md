@@ -1,6 +1,6 @@
 # Scenarios
 
-Pick the one or two that match the project. Each says what to **pull in** and what to **skip**. Everything not listed is skipped by default.
+Pick the one that matches the project (two only for a mixed repo). "Pull in" is a menu, not a checklist: take what this project needs now. Everything not listed is skipped.
 
 | Scenario | Use for | Your examples |
 |---|---|---|

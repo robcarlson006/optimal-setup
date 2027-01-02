@@ -7,17 +7,5 @@
       "Edit(./.env.*)",
       "Bash(git push --force:*)"
     ]
-  },
-  "hooks": {
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "bash .claude/hooks/verify-on-stop.sh"
-          }
-        ]
-      }
-    ]
   }
 }

@@ -5,24 +5,16 @@
 ## Commands
 - Install: `<cmd>`
 - Dev: `<cmd>`
-- Test all: `<cmd>`
-- Test one: `<cmd> <path> -t "<name>"`
-- Lint/format: `<cmd>`
-- **Verify (definition of done):** `<cmd>`. Run it and show the output before saying a task is done.
+- Test one: `<cmd>`
+- **Verify (must pass before "done"):** `<cmd>`
 
-## Everything ends on main
+## Finishing
 <!-- If a push to main deploys or publishes, change this to "ask before merging". -->
-- Start from the latest `main`. Work on a short-lived branch.
-- When Verify passes, merge into `main` and push in the same session. Rob has approved this for finished, checked work.
-- Not finished? Push the branch and tell Rob its name and what is left. Never force-push `main`.
-
-## Conventions
-<!-- Only things an agent would get wrong; state *why*. Skip "double-check/be thorough" prose (5.6 self-checks). -->
-- 
+- When Verify passes, merge to `main` and push in the same session. Rob has approved this.
+- Not finished? Push the branch and tell Rob its name and what is left.
 
 ## Traps
-<!-- Add a line only after an agent made the same mistake twice. -->
-- Never read or edit `.env*`. Keys come from env vars.
-- 
+<!-- Only what an agent can't see in the code, with the reason. Empty is fine. Delete this section if unused. -->
+-
 
-<!-- Keep this file under ~80 lines. No architecture tour, no file tree, no style rules a formatter enforces. -->
+<!-- About 30 lines at most. Add a line only after the same mistake happens twice. -->

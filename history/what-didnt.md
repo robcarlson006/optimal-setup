@@ -75,3 +75,13 @@ Each item has evidence. Read this before adding anything to a new project.
 
 25. **Finished work stranded on side branches.** Cloud agents push to their own branch and stop. In one project `main` held a single commit while 220 sat on a side branch, so a new session saw an empty repo. Two studies there were merged before their agents finished, so their results sat only on a temporary cloud machine. Rob reports the same stranding in many projects.
     Evidence: NBA-Data cleanup, 2027-01-01.
+
+## Too much setup
+
+26. **Process that outgrew the rules file.** On 2027-01-02 Franchise Forge's `AGENTS.md` was 45 lines, but it pointed to about 4,700 more words: team, protocol, cloud, goal and lessons files, plus a prompt per role. Writing's is 60 lines and makes agents read a 1,600-word craft guide, a state file and a message board before drafting. Half of Cycle's 52 lines are about coordinating five agents. Golf Game, also large and busy, runs on 19 lines plus a README, though it carries 11 project skills.
+    Rob reports that too many rules made setups worse. That is experience, not a measurement: these projects were never compared with and without their rules.
+    Evidence: those repos' `main` branches, 2027-01-02.
+27. **A custom guard hook that kept misfiring.** After the false blocks in item 14, Franchise Forge's `guard.py` was still logged blocking harmless commands on 2026-12-19 and three more times on 2026-12-21, including a plain push with a `+` elsewhere in the command and a note that only quoted a push.
+    Evidence: `franchise-forge-studio/docs/plan/HARNESS_PROPOSALS.md`.
+28. **This repo's own advice grew.** `best-practices/README.md` passed 1,000 words in 17 days, because each review added habits and removed none. The template shipped the Stop hook switched on, though its own notes said small projects should drop it.
+    Evidence: `git log -p best-practices/README.md`.

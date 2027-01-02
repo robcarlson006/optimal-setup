@@ -5,11 +5,11 @@ Only what differs between tools. Detail and sources are in `research/`.
 ## Claude Code → [research/claude-code.md](../research/claude-code.md)
 - **5.6 models:** `sonnet` (Sonnet 5.6) for everyday scoped work, `opus` (Opus 5.6) for 30m+ autonomous runs/large refactors/visual-spatial work, or `opusplan` (Opus 5.6 plan + Sonnet 5.6 execute).
 - **Effort:** adaptive thinking is always on (legacy API `thinking.budget_tokens` throws `400`). Default is `medium`; use `high` for complex bugs/architecture, `xhigh` for long-horizon runs, avoid `max` on routine tasks. Prompt explicitly for concision.
-- **Prompting:** skip "double-check"/"be thorough" prose (5.6 self-checks natively), explain *why* instead of rigid steps, bound scope on narrow tasks, and cap subagent spawning.
+- **Prompting:** 5.6 can over-expand small asks and start many subagents, so state the scope, and a subagent limit, in the prompt when it matters.
 - **Safeguards:** stricter bio/cyber/crypto (and narrow Opus AI-pretraining) classifiers may redirect to an earlier model or return `stop_reason: "refusal"`.
 - Reads `AGENTS.md` natively when there's no `CLAUDE.md` (2.1.277+). Loads nested files lazily.
 - Does **not** read `.agents/skills`. For a repo skill, symlink `.claude/skills/<name>` → `../../.agents/skills/<name>`, then check with `/skills`.
-- Useful: plan mode, `/doctor prompt-audit` (finds stale or contradictory rules), deny rules in `.claude/settings.json`, Stop hook for verification, auto-compact at 300–400K.
+- Useful: plan mode, `/doctor prompt-audit` (finds stale or contradictory rules), deny rules in `.claude/settings.json`, Stop hook for unattended runs, auto-compact at 300–400K.
 - Deferred tool loading keeps MCP cheap here, so Claude is the right home for occasional servers like `devin`.
 
 ## Codex → [research/codex.md](../research/codex.md)

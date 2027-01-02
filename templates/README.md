@@ -1,11 +1,17 @@
 # Templates
 
-| File | Copy to | Notes |
+| File | Copy to | When |
 |---|---|---|
-| `AGENTS.md` | `<repo>/AGENTS.md` | The only rules file. Fill in, then delete unused sections. |
-| `claude-settings.json` | `<repo>/.claude/settings.json` | Deny `.env`, block force-push. Drop the Stop hook for small or interactive projects. |
-| `verify-on-stop.sh` | `<repo>/.claude/hooks/verify-on-stop.sh` | Pairs with the Stop hook. Set `VERIFY_CMD`. |
+| `AGENTS.md` | `<repo>/AGENTS.md` | Always. Fill in, then delete unused sections. |
+| `claude-settings.json` | `<repo>/.claude/settings.json` | Always with Claude. Denies `.env` and force-push. |
+| `verify-on-stop.sh` | `<repo>/.claude/hooks/verify-on-stop.sh` | Unattended runs only. Set `VERIFY_CMD` and add the block below. |
 
-Repo skills (only if a workflow repeats in that project): `<repo>/.agents/skills/<name>/SKILL.md`, plus a symlink `<repo>/.claude/skills/<name>` → `../../.agents/skills/<name>` for Claude.
+```json
+"hooks": {
+  "Stop": [{ "hooks": [{ "type": "command", "command": "bash .claude/hooks/verify-on-stop.sh" }] }]
+}
+```
 
-Per-project MCP: `<repo>/.mcp.json` (Claude) and `<repo>/.codex/config.toml` (Codex). Secrets as `${ENV_VAR}`.
+If a project earns a skill: `<repo>/.agents/skills/<name>/SKILL.md`, plus a symlink `<repo>/.claude/skills/<name>` → `../../.agents/skills/<name>` for Claude.
+
+If it earns an MCP server: `<repo>/.mcp.json` (Claude) and `<repo>/.codex/config.toml` (Codex). Secrets as `${ENV_VAR}`.

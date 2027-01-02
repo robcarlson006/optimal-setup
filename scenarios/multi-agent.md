@@ -1,27 +1,35 @@
 # Multi-agent and long-running work
 
-Use only when the work truly splits into independent lanes, or runs unattended for hours. It costs much more quota.
+**Try one agent first.** Use this only when the work splits into separate parts, or runs unattended for hours. It costs far more quota, and the coordination rules pile up fast.
 
-**Pull in (the proven pattern, from foundation / countersign / franchise-forge)**
-- **One source for agent config:** an `agents/` folder with roles and playbooks, generated into each tool's format by a sync script with `--check` in CI (foundation: `pnpm sync-agents`, ADR `docs/adr/0003-agent-config-sync.md`).
-- **Lanes:** each agent owns directories, and AGENTS.md lists who owns what.
-- **Coordination through files:** a board/inbox CLI with claim and release of paths (`scripts/board.ts`, `Writing/scripts/board.py`).
-- **One git worktree per agent**, branched from a *committed* base, each with its own build/target dirs.
-- **State recall:** a short `PLAN.md`/state file, recalled by a SessionStart + PreCompact hook (`countersign/.claude/hooks/context-recall.py`).
-- **Guard hooks:** lock eval/test files, block test skips and pushes (franchise-forge `guard.py`); block the orchestrator from editing source.
-- **Lessons loop:** a short `LESSONS.md` auto-loaded; harness changes proposed to `PROPOSED_HARNESS_CHANGES.md` for Rob to review.
-- **An independent judge/reviewer** on the final commit before merge.
-- **5.6 model routing:** Opus 5.6 (`high`/`xhigh`) for lead/architect or long-horizon lanes; Sonnet 5.6 (`medium`) for scoped implementation/review lanes. Keep explicit subagent and turn caps (5.6 spawns more eagerly than 5.5).
+**Start with**
+- Two or three agents at most. Add one only when the reviewer is keeping up.
+- One worktree, one set of owned folders and one build folder per agent, branched from a *committed* base.
+- One shared verify command, and one agent that merges to `main`.
+- A fresh reviewer on the final commit, who runs a check the builder hasn't seen.
+- GitHub issues and pull requests as the task board. Don't build your own.
+- The goal, the "done" check and the boundaries for each task. Not how to do it.
 
-- **Idle costs nothing:** a shell loop waits for work and starts one fresh headless session per item. No "keep checking the board" prompts.
-- **Protect the reviewer:** cap open PRs per builder (2); if the queue still grows, run fewer agents. → [research/unattended-teams.md](../research/unattended-teams.md)
-- **Replacing a setup:** archive the old prompts and fix hooks that point at them in the same change.
+**Where the instructions go**
+- `AGENTS.md` stays about 30 lines and holds only what every agent needs.
+- Put an agent's role in its start prompt, in a few lines. No shared protocol, role tables or reading lists.
 
-- **One merger brings every lane home:** commit all outputs, merge to `main`, then check no lane or worktree holds unsaved work before closing it.
+**Add only if the problem shows up**
+| Problem | Fix |
+|---|---|
+| Agents stop early when unattended | Verify Stop hook |
+| Agents lose the thread after compaction | A short `PLAN.md` |
+| Agents tamper with tests or locked data | Deny rules on those paths |
+| Pull requests pile up | Two open per builder, then fewer agents |
+| Idle agents burn quota | A shell loop that waits and starts one session per task |
+| Tool configs drift apart | Generate them from one folder (foundation: `pnpm sync-agents`) |
 
-**Skip**
-- More than 4 parallel builders. Fewer if one reviewer cannot keep up.
-- Instructions on *how* to do a task. Give the goal, the done check and the boundaries.
-- Writes inside `.claude/` during unattended runs (they stall on permission prompts).
+**Traps seen before**
+- A shared `CARGO_TARGET_DIR` runs another branch's code. A project `env` setting beats what the start script exports, so check from inside a session.
+- Test runners pick up files in `.claude/worktrees/`. Exclude it.
+- Writes inside `.claude/` stall unattended runs on a permission prompt.
+- A checker that can't fail proves nothing. Plant a fault and watch it get caught.
+- Work left in a lane or worktree gets lost. Bring every lane to `main` before closing it.
+- When you replace a setup, delete its old prompts and the hooks that point at them in the same change.
 
-**Traps seen before** → [history/what-didnt.md](../history/what-didnt.md): shared target dirs, tests collected from worktrees, wrong base branches, guard regexes that block read-only commands.
+More: [research/unattended-teams.md](../research/unattended-teams.md), [history/what-didnt.md](../history/what-didnt.md)

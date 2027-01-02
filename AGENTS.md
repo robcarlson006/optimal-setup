@@ -1,19 +1,19 @@
 # AGENTS.md: how to use this repo
 
-You are an AI agent (Claude Code, Codex, Devin, Antigravity or another) and you've been pointed here to set up or tune a project.
+You are an AI agent and you've been pointed here to set up or tune a project. **The goal is the smallest setup that works.**
 
 ## To set up a project
+1. Read `best-practices/README.md` and the one file in `scenarios/` that matches the project.
+2. Copy `templates/AGENTS.md` and `templates/claude-settings.json`, and fill in only what's specific to the project.
+3. Add anything more only if the project has already hit the problem it solves. Check `history/what-didnt.md` first.
+4. Check for finished work that isn't on `main` (`git fetch`, then `git branch -r --no-merged origin/main`) and tell the user.
+5. Tell the user what you added and what you left out, in a short list.
 
-1. Read `best-practices/README.md`. Its rules apply to every project.
-2. Look at the target project (language, size, what it's for) and pick the matching file(s) in `scenarios/`. Usually one, at most two.
-3. Skim `history/what-didnt.md` so you don't re-introduce something that already failed.
-4. Copy from `templates/` into the project and fill in only what's specific to it. **Pull in only what the scenario says this project needs.** Leaving things out is the default.
-5. Check that `main` holds all the finished work (`git fetch`, then `git branch -r --no-merged origin/main`). If not, sort that out first: see `best-practices/README.md` §7.
-6. Tell the user what you added, what you skipped, and why. Use a short list.
+## To tune an existing project
+Cut first. Count the lines and words an agent loads at the start, including files it is told to read. Remove what fails `best-practices/README.md` §2, show the user the before and after, and add nothing in the same change.
 
 ## Rules for this repo itself
-
-- Don't install global skills, plugins or MCP servers from here. Everything is per-project unless `best-practices/` says otherwise.
-- Keep every file short. If a best-practice needs more than about a screen, link to `research/` for the detail.
+- This repo follows its own advice: to add a rule to `best-practices/`, remove or merge one. Keep that README to about one screen.
 - Any change to `best-practices/` or `scenarios/` gets a dated line in `history/timeline.md` saying why.
-- No secrets, API keys, emails or tokens anywhere in this repo.
+- Don't install anything globally from here.
+- No secrets, API keys, emails or tokens. This repo is public.

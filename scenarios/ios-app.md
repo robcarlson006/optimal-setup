@@ -2,14 +2,13 @@
 
 **Pull in**
 - `AGENTS.md` with the exact `xcodebuild` build and test commands (scheme, simulator destination), and how to run a single test (`-only-testing:Target/Class/test`).
-- `xcode` MCP **in this project's config only** (`.mcp.json` / `.codex/config.toml`) for previews, build logs and running the app.
-- Optional: a swiftformat/swiftlint hook on edited files.
+- Only if `xcodebuild` isn't enough: `xcode` MCP **in this project's config** (`.mcp.json` / `.codex/config.toml`) for previews and running the app.
 - Traps section: signing/team settings (don't change), entitlements, minimum iOS version.
 
 - **Generate the project** (XcodeGen `project.yml` or Tuist), gitignore the `.xcodeproj`, and deny edits to `*.pbxproj`/`*.entitlements`. Removes merge conflicts between parallel agents.
 - **Put logic and screens in a local Swift package** (iOS + macOS platforms) so `swift test` runs on the Mac with no simulator. Render screens to PNG with `ImageRenderer` in a Mac test (light/dark/huge text) so agents can look at the UI. It can't draw `List`/`ScrollView`/navigation, so snapshot content views. Example: `~/Developer/My coochie app/scripts/snapshots`.
 - Formatter: Xcode's bundled `xcrun swift-format` (no install). Lint `--strict` in the verify script.
-- Swift/SwiftUI rules: a short `docs/swift-rules.md` adapted from twostraws/SwiftAgents, linked from AGENTS.md.
+- Swift style rules: skip them until agents write outdated Swift twice, then add a short `docs/swift-rules.md` (source: twostraws/SwiftAgents).
 
 **Skip**
 - Global iOS skills (the old ios-simulator / iphone-app-debugger skills are archived; the xcode MCP covers them).
